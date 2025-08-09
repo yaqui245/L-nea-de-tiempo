@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Línea de Tiempo - Filosofía Moderna a Siglo XX</title>
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f8f5f2;
+  margin: 0;
+  padding: 0;
+}
+h1 {
+  text-align: center;
+  padding: 20px;
+  color: #5a3e36;
+}
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: auto;
+}
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  background-color: #c4a484;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -3px;
+}
+.container {
+  padding: 10px 40px;
+  position: relative;
+  background-color: inherit;
+  width: 50%;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.6s ease-out;
+}
+.container.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.container::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -17px;
+  background-color: #fff;
+  border: 4px solid #c4a484;
+  top: 15px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.left {
+  left: 0;
+}
+.right {
+  left: 50%;
+}
+.right::after {
+  left: -16px;
+}
+.content {
+  padding: 20px;
+  background-color: white;
+  position: relative;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.content h2 {
+  margin-top: 0;
+  color: #5a3e36;
+}
+.content p {
+  margin: 0;
+}
+</style>
+</head>
+<body>
+
+<h1>Línea de Tiempo Filosófica</h1>
+<div class="timeline">
+  <div class="container left">
+    <div class="content">
+      <h2>René Descartes (1596-1650)</h2>
+      <p>“Pienso, luego existo”. Fundador del racionalismo moderno.</p>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>Blaise Pascal (1623-1662)</h2>
+      <p>Filósofo y matemático, defensor del fideísmo.</p>
+    </div>
+  </div>
+  <div class="container left">
+    <div class="content">
+      <h2>David Hume (1711-1776)</h2>
+      <p>Empirista radical, crítico del concepto de causalidad.</p>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>Immanuel Kant (1724-1804)</h2>
+      <p>Desarrolló el imperativo categórico y la ética deontológica.</p>
+    </div>
+  </div>
+  <div class="container left">
+    <div class="content">
+      <h2>Georg Wilhelm F. Hegel (1770-1831)</h2>
+      <p>Filósofo del idealismo absoluto y la dialéctica.</p>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>Ludwig Feuerbach (1804-1872)</h2>
+      <p>Propuso una filosofía materialista y humanista.</p>
+    </div>
+  </div>
+  <div class="container left">
+    <div class="content">
+      <h2>Søren Kierkegaard (1813-1855)</h2>
+      <p>Padre del existencialismo cristiano.</p>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>Karl Marx (1818-1883)</h2>
+      <p>Crítico del capitalismo, creador del materialismo histórico.</p>
+    </div>
+  </div>
+  <div class="container left">
+    <div class="content">
+      <h2>Friedrich Nietzsche (1844-1900)</h2>
+      <p>Defensor del superhombre y la voluntad de poder.</p>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>Jean-Paul Sartre (1905-1980)</h2>
+      <p>Máximo representante del existencialismo ateo.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const containers = document.querySelectorAll(".container");
+window.addEventListener("scroll", () => {
+  const triggerBottom = window.innerHeight * 0.85;
+  containers.forEach(container => {
+    const boxTop = container.getBoundingClientRect().top;
+    if(boxTop < triggerBottom) {
+      container.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
